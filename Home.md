@@ -5,3 +5,8 @@
 项目甘特图：[链接](https://owqt8gmcwa.feishu.cn/wiki/ROTSw9KzpiA1NFkJXWMc36H9nle?from=from_copylink)
 
 项目原型：[链接]()
+
+Bug反馈表：[链接](https://owqt8gmcwa.feishu.cn/share/base/form/shrcnskVthr9gWH8O87GrpBaJUd)
+
+项目UML用例图：
+<img src="uml.png" style="zoom:50%;" />

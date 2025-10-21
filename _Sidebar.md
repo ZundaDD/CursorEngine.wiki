@@ -4,6 +4,10 @@
 
 * [原型](https://github.com/ZundaDD/CursorEngine/wiki/Prototype)
 
-## 软甲架构
+## 软件架构
 
 * [文档](https://github.com/ZundaDD/CursorEngine/wiki/Docs)
+
+## 软件生命周期
+
+* [甘特图](https://github.com/ZundaDD/CursorEngine/wiki/Gante)
