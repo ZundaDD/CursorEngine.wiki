@@ -1,3 +1,3 @@
 ## 设计
 
-​	[NABCD模型](NABCD.md)
+* [NABCD模型](NABCD.md)
