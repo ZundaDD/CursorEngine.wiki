@@ -1,13 +1,10 @@
-## 软件设计
+
 
 * [NABCD模型](https://github.com/ZundaDD/CursorEngine/wiki/NABCD)
+* [原型设计](https://github.com/ZundaDD/CursorEngine/wiki/Prototype)
 
-* [原型](https://github.com/ZundaDD/CursorEngine/wiki/Prototype)
+* [软件需求文档](https://github.com/ZundaDD/CursorEngine/wiki/Need)
 
-## 软件架构
-
-* [文档](https://github.com/ZundaDD/CursorEngine/wiki/Docs)
-
-## 软件生命周期
+* [架构设计文档](https://github.com/ZundaDD/CursorEngine/wiki/Struct)
 
 * [甘特图](https://github.com/ZundaDD/CursorEngine/wiki/Gante)
