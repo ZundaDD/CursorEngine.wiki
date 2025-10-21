@@ -1,0 +1,1 @@
+[Other Website](https://zundadd.github.io/HasekawaMikan.github.io/)
