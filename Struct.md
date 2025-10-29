@@ -39,8 +39,9 @@
 
 ## 3.0 前端架构设计 (WPF)
 
-### 3.1 MVVM模式详解
-*   **选型理由**: MVVM模式将架构分为三大模块：Model、View、ViewModel，分别对应纯粹的数据模型，视图和用于视图的数据模型。ViewModel作为中间对象起到将Model包装成View所需要的形式，并提供接口和属性供View绑定以生成UI。MVVM模式的各个模块的可测试性高，每个模块的关注点分离，可拓展性强。
+### 3.1 MVVM模式
+MVVM模式将架构分为三大模块：Model、View、ViewModel，分别对应纯粹的数据模型，视图和用于视图的数据模型。ViewModel作为中间对象起到将Model包装成View所需要的形式，并提供接口和属性供View绑定以生成UI。MVVM模式的各个模块的可测试性高，每个模块的关注点分离，可拓展性强。
+
 *   **M**: 定义客户端的数据模型，如`Scheme`, `Rule`, `User`等。
 *   **V**: 描述主要的WPF窗口和用户控件，如`MainWindow.xaml`等。
 *   **VM**: 描述与View对应的视图模型，如`MainViewModel`, `SchemeViewModel.cs`，负责处理UI逻辑和数据交互。
@@ -48,16 +49,17 @@
 ### 3.2 核心模块设计
 *   **UI模块**: 负责界面展示和用户交互。
 *   **服务模块**:
-    *   `ApiService`: 封装所有与后端API的HTTP/HTTPS通信。
-    *   `RuleService`: 后台服务，用于监控规则触发条件。
-    *   `SchemeService`: 调用Windows API，负责实际应用和切换系统鼠标指针。
-    *   `FileService`: 处理本地文件的读写，如选择文件。
+    - `ApiService`: 封装所有与后端API的HTTP/HTTPS通信。
+    - `RuleService`: 后台服务，用于监控规则触发条件。
+    - `SchemeService`: 调用Windows API，负责实际应用和切换系统鼠标指针。
+    - `FileService`: 处理本地文件的读写，如加载ani/cur图，导出zip文件。
+    - `DialogService`: 处理文件会话框的弹出。
 
 ---
 
 ## 4.0 API架构设计
 
-### 4.1 RESTful API设计原则
+### 4.1 RESTful API
 *   遵循HTTP动词（GET, POST, PUT, DELETE）的语义。
 *   使用资源化的URL路径（如`/api/schemes/{id}`）。
 *   使用HTTP状态码表示请求结果（200, 201, 400, 401, 404）。
@@ -74,11 +76,12 @@
 *   **方案管理API (`/api/schemes/`)**
     *   `POST upload`: 上传方案ZIP包。需要认证。请求体为`multipart/form-data`。
     *   `GET download/{id}`: 根据ID下载方案ZIP包。
-    *   `GET`: 获取当前用户的所有方案列表。需要认证。
+    *   `GET {cnt}`: 获取页号为{cnt}的所有方案。
+    *   `GET preview/{id}`: 根据ID下载方案预览图
 
 ### 4.4 文件处理策略
-*   **上传**: 接收`multipart/form-data`格式的请求，将ZIP文件保存到服务器指定目录（如`root/uploads`），并生成唯一文件名以防冲突。
-*   **下载**: 根据请求的方案ID，从服务器目录中读取对应的ZIP文件，并以文件流的形式返回给客户端。
+*   **上传**: 接收`multipart/form-data`格式的请求，将文件保存到服务器指定目录（如`root/uploads`），并生成唯一文件名以防冲突。
+*   **下载**: 根据请求的方案ID，从服务器目录中读取对应的文件，并以文件流的形式返回给客户端。
 
 ---
 
@@ -97,6 +100,5 @@
 *   **方案表 (`Schemes`)**
     *   `Id` (主键, int,自增)
     *   `Name` (方案名称, nvarchar)
-    *   `FileName` (存储在服务器上的唯一文件名, nvarchar)
-    *   `UploadDate` (上传日期, datetime)
-    *   `UserId` (外键, nvarchar, 关联到`AspNetUsers.Id`)
+    *   `FilePath` (存储在服务器上的唯一文件名, nvarchar)
+    *   `PreviewPath`(存储在服务器上的唯一预览图名,nvarchar)
